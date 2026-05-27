@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment variables - NEVER commit these
+server/.env
+server/.env.*
+!server/.env.example
+
+# SQLite database - contains user data
+server/prisma/dev.db
+server/prisma/dev.db-journal
+
+# Build output
+client/dist
+client/dist-ssr
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+*.suo
+*.sw?
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code local config
+.claude/settings.local.json

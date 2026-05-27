@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  password  String
+  name      String
+  profile   Profile?
+  logs      DailyLog[]
+  createdAt DateTime   @default(now())
+}
+
+model Profile {
+  id            Int    @id @default(autoincrement())
+  userId        Int    @unique
+  user          User   @relation(fields: [userId], references: [id])
+  heightFeet    Int
+  heightInches  Int
+  startWeight   Float
+  goalWeight    Float
+  age           Int
+  gender        String
+  activityLevel String
+  goal          String
+  bodyFat       Float?
+}
+
+model DailyLog {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  user          User     @relation(fields: [userId], references: [id])
+  date          String
+  morningWeight Float?
+  calories      Int?
+  didGood       Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  @@unique([userId, date])
+}
